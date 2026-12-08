@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { resetpasswordtoken } = require('../controllers/resetpasword');
 const Userschema = new mongoose.Schema({
     firstname: {
         type: String,
@@ -41,6 +42,13 @@ const Userschema = new mongoose.Schema({
         type: String,
         required: true
     },
+    token:{
+        type:String,
+
+    },resetpasswordexpire:{
+        type:date
+    },
+
     courseprogress: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: "CourseProgress"

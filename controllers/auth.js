@@ -208,7 +208,7 @@ exports.login= async(res,req)=>{
             const payload= {
                 email:user.email,
                 id:user._id,
-                role:user.role,
+                accountype:user.accountype,
             }
             const token = jwt.sign (payload ,process.env.JWT_SECRET,{
                 expiresIn:"2h"
@@ -250,7 +250,10 @@ exports.login= async(res,req)=>{
 
 exports.changepassword= async(req,res)=>{
     try{
-        //get data 
+        //get data
+        const {email}= req.body;
+        
+
         //get oldpass
         //get new password
         //walidation
